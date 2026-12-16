@@ -643,19 +643,15 @@ main {
   position: absolute;
   z-index: 0;
   inset: -4px;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.1) 60%),
-    url('./assets/learner-professional-background.jpg') center/cover;
-  filter: blur(1.4px) brightness(.88);
-  transform: scale(1.015);
+  background: radial-gradient(ellipse at 50% 38%, rgba(53,238,68,.10), transparent 68%);
 }
 .testimonial-subject {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: -28%;
+  bottom: -45%;
   width: auto;
-  height: 160%;
+  height: 145%;
   max-width: none;
   transform: translateX(-50%);
   filter: drop-shadow(0 10px 24px rgba(0,0,0,.35));
