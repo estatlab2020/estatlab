@@ -69,5 +69,5 @@ function responsePage(result) {
     '<!doctype html><html><body><script>' +
       'window.top.postMessage(' + payload + ', "*");' +
       '</script></body></html>'
-  );
+  ).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
