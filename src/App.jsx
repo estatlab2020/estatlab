@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import learnerPerson from './assets/learner-person.png'
 import './App.css'
 
+const coursePaymentUrl = 'https://u.payu.in/PAYUMN/qIkil7TYAdvA'
+
 const offers = [
   {
     title: 'EstatLab સાથે Join કરો',
@@ -212,6 +214,10 @@ function App() {
       window.clearTimeout(timeout)
       window.removeEventListener('message', handleResponse)
       submission.remove()
+      if (response.data.ok && selectedPlan === 'course') {
+        window.location.assign(coursePaymentUrl)
+        return
+      }
       setIsSubmitting(false)
       setFormMessage(response.data.ok
         ? 'Registration received. Session details will be shared on WhatsApp.'
