@@ -3,6 +3,8 @@ import learnerPerson from './assets/learner-person.png'
 import './App.css'
 
 const coursePaymentUrl = 'https://u.payu.in/PAYUMN/qIkil7TYAdvA'
+const googleSheetsEndpointUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL?.trim()
+  || 'https://script.google.com/macros/s/AKfycbxj3yP-CD1H7YwiWTJvBNYMX3zMcdE7uIiLrn8gW7gJJsVoPc-w6I9h5Y4I-CbrNfzBwA/exec'
 
 const offers = [
   {
@@ -156,15 +158,9 @@ function App() {
       return
     }
 
-    const endpointUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL?.trim()
-    if (!endpointUrl) {
-      setFormMessage('Google Sheets is not configured yet. Add the Apps Script Web App URL to the app settings.')
-      return
-    }
-
     let endpoint
     try {
-      endpoint = new URL(endpointUrl)
+      endpoint = new URL(googleSheetsEndpointUrl)
     } catch {
       setFormMessage('Google Sheets endpoint URL is invalid.')
       return
