@@ -43,12 +43,14 @@ function doPost(e) {
     }
 
     return responsePage({
+      type: 'estatlab-registration-result',
       requestId: requestId,
       ok: true,
     });
   } catch (error) {
     console.error(error);
     return responsePage({
+      type: 'estatlab-registration-result',
       requestId: requestId,
       ok: false,
       message: error.message || 'Could not save registration. Please try again.',
@@ -65,7 +67,7 @@ function responsePage(result) {
   const payload = JSON.stringify(result).replace(/</g, '\\u003c');
   return HtmlService.createHtmlOutput(
     '<!doctype html><html><body><script>' +
-      'window.parent.postMessage(' + payload + ', "*");' +
+      'window.top.postMessage(' + payload + ', "*");' +
       '</script></body></html>'
   );
 }

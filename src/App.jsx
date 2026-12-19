@@ -206,7 +206,18 @@ function App() {
       setFormMessage('No response from Google Sheets. Please try again.')
     }, 20000)
     function handleResponse(response) {
-      if (response.source !== frame.contentWindow || response.data?.requestId !== requestId) return
+      let responseOrigin
+      try {
+        responseOrigin = new URL(response.origin)
+      } catch {
+        return
+      }
+      if (
+        responseOrigin.protocol !== 'https:' ||
+        !responseOrigin.hostname.endsWith('script.googleusercontent.com') ||
+        response.data?.type !== 'estatlab-registration-result' ||
+        response.data?.requestId !== requestId
+      ) return
       window.clearTimeout(timeout)
       window.removeEventListener('message', handleResponse)
       submission.remove()
