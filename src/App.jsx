@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import learnerPerson from './assets/learner-person.png'
 import './App.css'
 
@@ -46,6 +46,7 @@ function LogoMark() {
 }
 
 function OfferCard({ offer }) {
+  const href = offer.title === 'EstatLab સાથે Join કરો' ? '#register' : '#register'
   return (
     <article className={`offer-card ${offer.title === 'EstatLab સાથે Join કરો' ? 'join-card' : 'call-card'}`}>
       <h3>{offer.title}</h3>
@@ -59,7 +60,7 @@ function OfferCard({ offer }) {
         ))}
       </ul>
       <p className="billing">{offer.billing}</p>
-      <a className="outline-button" href="#contact">{offer.button}</a>
+      <a className="outline-button" href={href}>{offer.button}</a>
     </article>
   )
 }
@@ -76,6 +77,10 @@ function GridDivider() {
 
 function App() {
   const [showMobileJoin, setShowMobileJoin] = useState(false)
+  const [selectedPlan, setSelectedPlan] = useState('course')
+  const [formMessage, setFormMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const registrationFrame = useRef(null)
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal], .hero-section')
@@ -132,6 +137,91 @@ function App() {
     }
   }, [])
 
+  function handleRegistration(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const name = form.elements.name.value.trim()
+    const phone = form.elements.phone.value.replace(/\D/g, '')
+
+    if (!name) {
+      setFormMessage('કૃપા કરીને તમારું નામ લખો.')
+      form.elements.name.focus()
+      return
+    }
+    if (phone.length !== 10) {
+      setFormMessage('કૃપા કરીને 10-digit WhatsApp number લખો.')
+      form.elements.phone.focus()
+      return
+    }
+
+    const endpointUrl = import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL?.trim()
+    if (!endpointUrl) {
+      setFormMessage('Google Sheets is not configured yet. Add the Apps Script Web App URL to the app settings.')
+      return
+    }
+
+    let endpoint
+    try {
+      endpoint = new URL(endpointUrl)
+    } catch {
+      setFormMessage('Google Sheets endpoint URL is invalid.')
+      return
+    }
+    if (endpoint.protocol !== 'https:' || endpoint.hostname !== 'script.google.com') {
+      setFormMessage('Google Sheets endpoint must be a secure Google Apps Script Web App URL.')
+      return
+    }
+
+    const requestId = crypto.randomUUID()
+    const submission = document.createElement('form')
+    submission.method = 'POST'
+    submission.action = endpoint.href
+    submission.target = 'registration-response-frame'
+    const registration = {
+      requestId,
+      name,
+      phone,
+      city: form.elements.city.value.trim(),
+      role: form.elements.role.value,
+      plan: selectedPlan,
+    }
+    Object.entries(registration).forEach(([key, value]) => {
+      const input = document.createElement('input')
+      input.type = 'hidden'
+      input.name = key
+      input.value = value
+      submission.append(input)
+    })
+
+    const frame = registrationFrame.current
+    if (!frame) {
+      setFormMessage('Registration could not be sent. Please refresh and try again.')
+      return
+    }
+
+    setIsSubmitting(true)
+    setFormMessage('Sending registration…')
+    const timeout = window.setTimeout(() => {
+      window.removeEventListener('message', handleResponse)
+      submission.remove()
+      setIsSubmitting(false)
+      setFormMessage('No response from Google Sheets. Please try again.')
+    }, 20000)
+    function handleResponse(response) {
+      if (response.source !== frame.contentWindow || response.data?.requestId !== requestId) return
+      window.clearTimeout(timeout)
+      window.removeEventListener('message', handleResponse)
+      submission.remove()
+      setIsSubmitting(false)
+      setFormMessage(response.data.ok
+        ? 'Registration received. Session details will be shared on WhatsApp.'
+        : response.data.message || 'Could not save registration. Please try again.')
+    }
+    window.addEventListener('message', handleResponse)
+    document.body.append(submission)
+    submission.submit()
+  }
+
   return (
     <main>
       <section className="hero-section is-visible">
@@ -175,6 +265,43 @@ function App() {
               allowFullScreen
             />
           </div>
+        </div>
+      </section>
+
+      <section className="masterclass-section" id="masterclass" data-reveal>
+        <header>
+          <p>Every Sunday · Live</p>
+          <h2>Sunday <em>Masterclass</em></h2>
+          <small>2 કલાકમાં સમજો કે real estate sales માં career કેવી રીતે બને છે — simple language માં, real examples સાથે.</small>
+        </header>
+        <div className="masterclass-grid">
+          <article className="masterclass-details">
+            <h3>આ session માં શું શીખશો</h3>
+            <div className="masterclass-facts">
+              <div><small>Day</small><strong>Every Sunday</strong></div>
+              <div><small>Duration</small><strong>2 hours</strong></div>
+              <div><small>Language</small><strong>Gujarati + English</strong></div>
+              <div><small>Best for</small><strong>Age 20–29</strong></div>
+            </div>
+            <ul>
+              <li>Real estate industry ની basics અને opportunities</li>
+              <li>Sales executive નું real day-to-day કામ કેવું હોય છે</li>
+              <li>Buyer ને સમજવાની અને clearly વાત કરવાની રીત</li>
+              <li>આ career માં growth — અને શું challenging છે એ પણ</li>
+              <li>15-day Sales Mastery Course નો roadmap</li>
+              <li>Live Q&amp;A</li>
+            </ul>
+          </article>
+          <aside className="masterclass-price">
+            <div>
+              <span>Seat booking</span>
+              <strong>FREE</strong>
+              <p>Registration પછી session ની link અને time WhatsApp પર મળશે.</p>
+            </div>
+            <a className="outline-button" href="#register" onClick={() => setSelectedPlan('masterclass')}>
+              Register for free
+            </a>
+          </aside>
         </div>
       </section>
 
@@ -273,6 +400,103 @@ function App() {
         </div>
       </section>
 
+      <section className="registration-section" id="register" data-reveal>
+        <header>
+          <p>Registration open</p>
+          <h2>Register for <em>EstatLab</em></h2>
+          <small>Program select કરો, details ભરો અને seat book કરો.</small>
+        </header>
+
+        <div className="registration-grid">
+          <form className="registration-form" onSubmit={handleRegistration} noValidate>
+            <div className="plan-options" role="radiogroup" aria-label="Choose program">
+              <label className={selectedPlan === 'masterclass' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name="plan"
+                  value="masterclass"
+                  checked={selectedPlan === 'masterclass'}
+                  onChange={(event) => setSelectedPlan(event.target.value)}
+                />
+                <span>
+                  <strong>Sunday Masterclass</strong>
+                  <small>2 hours · every Sunday · live</small>
+                </span>
+                <b>FREE</b>
+              </label>
+              <label className={selectedPlan === 'course' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name="plan"
+                  value="course"
+                  checked={selectedPlan === 'course'}
+                  onChange={(event) => setSelectedPlan(event.target.value)}
+                />
+                <span>
+                  <strong>15-day Sales Mastery</strong>
+                  <small>1st batch · 1 January · 50 seats</small>
+                </span>
+                <b><del>₹15,999</del> ₹4,999</b>
+              </label>
+            </div>
+
+            <div className="registration-fields">
+              <label>
+                Full name
+                <input name="name" required autoComplete="name" placeholder="તમારું નામ" />
+              </label>
+              <label>
+                WhatsApp number
+                <input name="phone" required inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" maxLength="10" />
+              </label>
+              <label>
+                City
+                <input name="city" autoComplete="address-level2" placeholder="Surat" />
+              </label>
+              <label>
+                You are a
+                <select name="role" defaultValue="College student">
+                  <option>College student</option>
+                  <option>Fresher</option>
+                  <option>Sales executive</option>
+                  <option>Exploring real estate</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <button className="outline-button registration-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting
+                ? 'Submitting…'
+                : selectedPlan === 'masterclass' ? 'Register for free' : 'Proceed to pay ₹4,999'}
+            </button>
+            <p className="registration-message" role="status">{formMessage}</p>
+          </form>
+
+          <aside className="registration-summary">
+            <div>
+              <span>Payment summary</span>
+              <strong>{selectedPlan === 'masterclass' ? 'Sunday Masterclass' : '15-day Sales Mastery'}</strong>
+              <b>{selectedPlan === 'masterclass' ? 'FREE' : '₹4,999'}</b>
+            </div>
+            <ul>
+              <li>Payment complete થતા જ seat confirm</li>
+              <li>WhatsApp પર confirmation અને details</li>
+              <li>Masterclass: Sunday session link અને time</li>
+              <li>Course: onboarding અને bonuses details</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+      <iframe
+        ref={registrationFrame}
+        name="registration-response-frame"
+        title="Registration response"
+        className="registration-response-frame"
+        aria-hidden="true"
+        tabIndex="-1"
+      />
+
       <section className="offers-section closing-offers" data-reveal>
         <div className="offers-grid">
           {offers.map((offer) => <OfferCard key={offer.title} offer={offer} />)}
@@ -282,7 +506,7 @@ function App() {
 
       <a
         className={`mobile-sticky-join ${showMobileJoin ? 'is-visible' : ''}`}
-        href="#contact"
+        href="#register"
       >
         Join EstatLab
       </a>

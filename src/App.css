@@ -337,6 +337,103 @@ main {
   display: block;
   border: 0;
 }
+.masterclass-section {
+  padding: 64px 20px 74px;
+  background: var(--forest);
+}
+.masterclass-section > header {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.masterclass-section header p {
+  color: var(--green);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.masterclass-section header h2 {
+  margin: 8px 0 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 58px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.masterclass-section header h2 em { color: var(--green); font-style: normal; }
+.masterclass-section header small { color: #bcbcbc; font-size: 14px; }
+.masterclass-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 18px;
+  max-width: 920px;
+  margin: 38px auto 0;
+  text-align: left;
+}
+.masterclass-details,
+.masterclass-price {
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: rgba(18,19,21,.35);
+}
+.masterclass-details h3 {
+  margin-bottom: 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+}
+.masterclass-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.masterclass-facts div {
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+}
+.masterclass-facts small { display: block; color: #999; font-size: 12px; }
+.masterclass-facts strong { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; }
+.masterclass-details ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #d0d0d0;
+  font-size: 14px;
+}
+.masterclass-details li { display: flex; gap: 10px; }
+.masterclass-details li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  flex: none;
+  background: var(--green);
+}
+.masterclass-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-color: rgba(53,238,68,.5);
+  background: var(--ink);
+}
+.masterclass-price > div { display: grid; gap: 10px; }
+.masterclass-price span { color: #999; font-size: 14px; }
+.masterclass-price strong {
+  color: var(--green);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 80px;
+  line-height: 1;
+}
+.masterclass-price p { color: #999; font-size: 13px; }
+.masterclass-price .outline-button {
+  width: 100%;
+  max-width: none;
+  height: 58px;
+  margin-top: 28px;
+}
 .play-button {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -719,6 +816,143 @@ main {
 .dm p { margin-top: 48px; border-radius: 10px; background: white; padding: 12px; font-size: 13px; }
 
 .closing-offers { padding-top: 18px; }
+.registration-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px 20px 74px;
+  text-align: center;
+}
+.registration-section header p {
+  color: var(--green);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.registration-section header h2 {
+  margin: 8px 0 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 58px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.registration-section header h2 em { color: var(--green); font-style: normal; }
+.registration-section header small { color: #777; }
+.registration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+  gap: 18px;
+  margin-top: 38px;
+  text-align: left;
+}
+.registration-form,
+.registration-summary {
+  border: 1px solid rgba(53,238,68,.42);
+  border-radius: 12px;
+  background: #111316;
+  box-shadow: 0 28px 60px rgba(0,0,0,.12);
+}
+.registration-form { padding: 28px; }
+.plan-options { display: grid; gap: 12px; }
+.plan-options label {
+  display: grid;
+  grid-template-columns: 22px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 14px 16px;
+  border: 1px solid #292b2c;
+  border-radius: 8px;
+  background: #17191a;
+  cursor: pointer;
+}
+.plan-options label.is-selected {
+  border-color: var(--green);
+  background: rgba(53,238,68,.06);
+}
+.plan-options input { accent-color: var(--green); }
+.plan-options span { display: grid; gap: 4px; }
+.plan-options strong { font-family: 'Barlow Condensed', sans-serif; font-size: 21px; }
+.plan-options small { color: #777; font-size: 12px; }
+.plan-options b { color: var(--green); font-size: 20px; white-space: nowrap; }
+.plan-options del { display: block; color: #777; font-size: 12px; text-align: right; }
+.registration-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+.registration-fields label {
+  display: grid;
+  gap: 7px;
+  color: #aaa;
+  font-size: 13px;
+}
+.registration-fields input,
+.registration-fields select {
+  width: 100%;
+  height: 54px;
+  border: 1px solid #292b2c;
+  border-radius: 8px;
+  background: #17191a;
+  color: #fff;
+  font: inherit;
+  padding: 0 14px;
+  outline: none;
+}
+.registration-fields input:focus,
+.registration-fields select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(53,238,68,.12);
+}
+.registration-submit {
+  width: 100%;
+  max-width: none;
+  height: 58px;
+  margin: 18px 0 0;
+  border: 0;
+  background: var(--green);
+  color: var(--ink);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.registration-message {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: var(--terracotta);
+  text-align: center;
+  font-size: 13px;
+}
+.registration-submit:disabled { cursor: wait; opacity: .65; }
+.registration-response-frame {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0;
+}
+.registration-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-color: #292b2c;
+  background: #17191a;
+}
+.registration-summary div {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #292b2c;
+}
+.registration-summary div span { color: #777; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+.registration-summary div strong { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; text-transform: uppercase; }
+.registration-summary div b { color: var(--green); font-size: 34px; }
+.registration-summary ul { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; color: #aaa; font-size: 14px; }
+.registration-summary li { display: flex; gap: 10px; }
+.registration-summary li::before { content: ''; width: 8px; height: 8px; margin-top: 7px; flex: none; background: var(--green); }
 .mobile-sticky-join { display: none; }
 footer {
   max-width: 920px;
@@ -742,6 +976,7 @@ footer small { color: #555; }
 @media (min-width: 701px) {
   .hero-section,
   .offers-section,
+  .registration-section,
   .founders-section,
   .testimonial-section,
   .receipts-section,
@@ -800,6 +1035,12 @@ footer small { color: #555; }
   .founder-names { gap: 10px; font-size: 11px; letter-spacing: 2px; }
   .video-frame { height: auto; }
   .offers-section { padding: 40px 12px; }
+  .masterclass-section { padding: 50px 12px; }
+  .masterclass-section header h2 { font-size: 44px; }
+  .masterclass-grid { grid-template-columns: 1fr; margin-top: 28px; }
+  .masterclass-details,
+  .masterclass-price { padding: 20px 16px; }
+  .masterclass-price strong { font-size: 68px; }
   .offers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
@@ -889,6 +1130,14 @@ footer small { color: #555; }
     transform: translateY(0);
     opacity: 1;
   }
+  .registration-section { padding: 50px 12px; }
+  .registration-section header h2 { font-size: 44px; }
+  .registration-grid { grid-template-columns: 1fr; }
+  .registration-form { padding: 18px 12px; }
+  .plan-options label { grid-template-columns: 20px minmax(0,1fr); }
+  .plan-options label > b { grid-column: 2; }
+  .registration-fields { grid-template-columns: 1fr; }
+  .registration-summary { min-height: 260px; }
   .founders-section { padding: 50px 12px 40px; }
   .founders-section h2, .testimonial-section h2 { font-size: 44px; }
   .founders-grid { grid-template-columns: 1fr; gap: 34px; }
