@@ -2,7 +2,7 @@
 
 ## Save registrations to Google Sheets
 
-1. Replace `PASTE_YOUR_GOOGLE_SHEET_ID_HERE` in `google-apps-script/Code.gs` with your Sheet ID.
+1. The Apps Script is configured to write to the EstatLab Google Sheet. Ensure the account deploying the script has edit access to it.
 2. Open [script.google.com](https://script.google.com), create a project, and paste in `google-apps-script/Code.gs`.
 3. Save the project.
 4. In Apps Script, choose **Deploy → New deployment → Web app**. Set **Execute as** to **Me** and access to **Anyone**, then deploy and authorize access to the Sheet.
