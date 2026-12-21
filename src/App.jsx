@@ -69,7 +69,6 @@ function App() {
       })
     }
 
-    page.querySelector('.video-box')?.remove()
     const callButton = page.querySelector('#callBtn')
     if (callButton) {
       callButton.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi EstatLab! I'd like to book a free guidance call.")}`
